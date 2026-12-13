@@ -1,0 +1,438 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: white;
+    min-height: 100vh;
+}
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.hidden {
+    display: none;
+}
+
+h1 {
+    font-size: clamp(30px, 6vw, 65px);
+    color: #ffdf40;
+    text-shadow: 3px 4px #e85d04;
+    margin-bottom: 20px;
+}
+
+p {
+    font-size: 18px;
+    margin: 12px;
+}
+
+button {
+    background: #ff6b35;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ffca3a;
+    color: #222;
+    transform: scale(1.08);
+}
+
+.characters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.character-card {
+    width: min(280px, 85vw);
+    background: #ffffff20;
+    border: 3px solid #ffdf40;
+    border-radius: 25px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.character-card:hover {
+    transform: translateY(-10px);
+}
+
+.character-image {
+    font-size: 100px;
+    margin: 15px;
+}
+
+.locked {
+    opacity: 0.6;
+}
+
+.locked button {
+    background: #777;
+    cursor: not-allowed;
+}
+
+.back-button {
+    background: #3867d6;
+}
+/* HERO TRAINING GROUND */
+
+.hero-stage {
+    width: min(850px, 90vw);
+    height: 350px;
+
+    background: linear-gradient(
+        to bottom,
+        #70d6ff,
+        #caffbf
+    );
+
+    border: 5px solid white;
+    border-radius: 25px;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+}
+
+/* HERO CHARACTER */
+
+.hero-character {
+    width: 100px;
+    height: 190px;
+
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    animation: idle 1.5s infinite ease-in-out;
+}
+
+/* HEAD */
+
+.hero-head {
+    width: 65px;
+    height: 65px;
+
+    background: #ffca91;
+
+    border: 4px solid #252525;
+    border-radius: 45%;
+
+    position: absolute;
+    top: 0;
+    left: 18px;
+    z-index: 3;
+}
+
+.hair {
+    width: 65px;
+    height: 25px;
+
+    background: #292929;
+
+    border-radius: 50% 50% 20% 20%;
+
+    position: absolute;
+    top: -5px;
+    left: -4px;
+}
+
+.eyes {
+    position: absolute;
+    top: 29px;
+    left: 15px;
+
+    display: flex;
+    gap: 12px;
+}
+
+.eyes span {
+    width: 8px;
+    height: 8px;
+
+    background: #222;
+    border-radius: 50%;
+}
+
+/* BODY */
+
+.hero-body {
+    width: 65px;
+    height: 80px;
+
+    background: #20bf6b;
+
+    border: 4px solid #252525;
+    border-radius: 15px;
+
+    position: absolute;
+    top: 62px;
+    left: 18px;
+
+    z-index: 2;
+}
+
+.hero-logo {
+    color: yellow;
+    font-size: 28px;
+    margin-top: 20px;
+}
+
+/* ARMS */
+
+.hero-arm {
+    width: 19px;
+    height: 65px;
+
+    background: #ffca91;
+
+    border: 4px solid #252525;
+    border-radius: 20px;
+
+    position: absolute;
+    top: 72px;
+    z-index: 1;
+}
+
+.left-arm {
+    left: 5px;
+    transform-origin: top center;
+}
+
+.right-arm {
+    right: 5px;
+    transform-origin: top center;
+}
+
+/* LEGS */
+
+.hero-leg {
+    width: 23px;
+    height: 55px;
+
+    background: #3867d6;
+
+    border: 4px solid #252525;
+    border-radius: 12px;
+
+    position: absolute;
+    top: 135px;
+
+    transform-origin: top center;
+}
+
+.left-leg {
+    left: 25px;
+}
+
+.right-leg {
+    left: 53px;
+}
+
+/* CAPE */
+
+.cape {
+    width: 70px;
+    height: 100px;
+
+    background: #ff4757;
+
+    position: absolute;
+    top: 65px;
+    left: 15px;
+
+    clip-path: polygon(15% 0, 85% 0, 100% 100%, 50% 75%, 0 100%);
+
+    z-index: 0;
+}
+
+/* ANIMATIONS */
+
+@keyframes idle {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -8px;
+    }
+}
+
+@keyframes walking {
+    0%, 100% {
+        transform: translateX(-50%) rotate(-3deg);
+    }
+
+    50% {
+        transform: translateX(-50%) rotate(3deg);
+    }
+}
+
+@keyframes jumping {
+    0%, 100% {
+        translate: 0 0;
+    }
+
+    50% {
+        translate: 0 -110px;
+    }
+}
+
+@keyframes attacking {
+    0%, 100% {
+        transform: translateX(-50%);
+    }
+
+    50% {
+        transform: translateX(30px) scale(1.1);
+    }
+}
+
+.walking .left-leg {
+    animation: legMove 0.3s infinite alternate;
+}
+
+.walking .right-leg {
+    animation: legMove 0.3s infinite alternate-reverse;
+}
+
+.walking .left-arm {
+    animation: armMove 0.3s infinite alternate-reverse;
+}
+
+.walking .right-arm {
+    animation: armMove 0.3s infinite alternate;
+}
+
+@keyframes legMove {
+    to {
+        transform: rotate(35deg);
+    }
+}
+
+@keyframes armMove {
+    to {
+        transform: rotate(-35deg);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 600px) {
+
+    .hero-stage {
+        height: 300px;
+    }
+
+    .animation-controls {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .animation-controls button {
+        padding: 12px 17px;
+        font-size: 14px;
+    }
+}
+/* GAME WORLD */
+
+#gameScreen {
+    justify-content: flex-start;
+    gap: 12px;
+}
+
+.game-header {
+    width: min(1100px, 95vw);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.game-header h2 {
+    color: #ffdf40;
+    font-size: clamp(20px, 4vw, 32px);
+}
+
+.game-stats {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.game-stats span {
+    background: #ffffff25;
+    padding: 10px 15px;
+    border-radius: 15px;
+}
+
+.game-container {
+    width: min(1100px, 95vw);
+    height: min(65vh, 550px);
+    min-height: 280px;
+    border: 4px solid white;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #70d6ff;
+}
+
+#gameCanvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.game-instructions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.game-instructions p {
+    background: #ffffff20;
+    border-radius: 10px;
+    padding: 8px;
+    font-size: 14px;
+}
+
+@media(max-width: 600px) {
+
+    .game-container {
+        width: 96vw;
+        height: 55vh;
+    }
+
+    .game-header {
+        justify-content: center;
+    }
+
+}

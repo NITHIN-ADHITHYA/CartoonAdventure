@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cartoon Adventure - Heroes United</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="mainMenu" class="screen">
+        <h1>🌟 HEROES UNITED 🌟</h1>
+        <p>Choose your hero. Begin your adventure!</p>
+        <button onclick="showCharacters()">START ADVENTURE</button>
+    </div>
+
+    <div id="characterMenu" class="screen hidden">
+        <h1>CHOOSE YOUR HERO</h1>
+
+        <div class="characters">
+
+            <div class="character-card">
+                <div class="character-image">🦸</div>
+                <h2>Alien Hero</h2>
+                <p>Power: Energy Blast</p>
+                <button onclick="selectCharacter('alien')">SELECT</button>
+            </div>
+
+            <div class="character-card locked">
+                <div class="character-image">😎</div>
+                <h2>Naughty Kid</h2>
+                <p>Power: Funny Attack</p>
+                <button disabled>🔒 LOCKED</button>
+            </div>
+
+        </div>
+
+        <button class="back-button" onclick="backToMenu()">BACK</button>
+    </div>
+
+    <div id="gameScreen" class="screen hidden">
+
+    <div class="game-header">
+        <h2>🌳 MYSTIC FOREST</h2>
+
+        <div class="game-stats">
+            <span>
+                🦸 Form: <b id="currentForm">HERO</b>
+            </span>
+            <span>❤️ Health: <b id="healthCount">100</b></span>
+
+            <span>⭐ Level: 1</span>
+
+            <span>🪙 Coins: <b id="coinCount">0</b></span>
+
+            <span>🏆 Score: <b id="scoreCount">0</b></span>
+
+            <span>⚡ Energy: <b id="energyCount">100</b></span>
+
+            <span>🛡️ Shield: <b id="shieldStatus">OFF</b></span>
+
+        </div>
+    </div>
+
+    <div class="game-container">
+
+        <canvas id="gameCanvas"></canvas>
+
+    </div>
+
+    <div class="game-instructions">
+    <p>A / D : Move</p>
+    <p>SPACE : Jump</p>
+    <p>SPACE twice : Double Jump</p>
+    <p>J : Attack</p>
+    <p>K : Special Attack</p>
+</div>
+
+    <button onclick="backToMenu()">EXIT GAME</button>
+
+</div>
+
+    <script src="game.js"></script>
+</body>
+</html>
